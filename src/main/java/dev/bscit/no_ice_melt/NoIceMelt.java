@@ -15,8 +15,7 @@ public class NoIceMelt
     public static final String MOD_ID = "no_ice_melt";
     private static final Logger LOGGER = LogUtils.getLogger();
 
-    public static Boolean ENABLED = false;
-
+    @SuppressWarnings("removal")
     public NoIceMelt()
     {
         // Register ourselves for server and other game events we are interested in
@@ -29,13 +28,6 @@ public class NoIceMelt
     @SubscribeEvent
     public void onServerStarting(ServerStartingEvent event)
     {
-        ENABLED = Config.enabled;
-        if(!ENABLED)
-        {
-            LOGGER.info("Ice is Forever is disabled.");
-            return;
-        }
-
-        LOGGER.info("Ice is Forever is enabled.");
+        LOGGER.info("Ice is Forever is " + (Config.enabled ? "enabled" : "disabled") + ".");
     }
 }
