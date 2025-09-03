@@ -17,7 +17,17 @@ public abstract class MixinIceBlock
     @Inject(method = "melt", at = @At("HEAD"), cancellable = true)
     public void melt(BlockState pState, Level pLevel, BlockPos pPos, CallbackInfo ci)
     {
-        if(Config.enabled)
+        if(!Config.enabled)
+            return;
+
+        String currentDim = pLevel.dimensionTypeId().toString();
+        if(!Config.meltInOverworld && currentDim == "minecraft:overworld")
+            ci.cancel();
+        else if(!Config.meltInTheNether && currentDim == "minecraft:the_nether")
+            ci.cancel();
+        else if(!Config.meltInTheEnd && currentDim == "minecraft:the_end")
+            ci.cancel();
+        else if(!Config.meltInModded)
             ci.cancel();
     }
 }
